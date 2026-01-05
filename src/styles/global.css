@@ -77,6 +77,13 @@ p {
   padding: var(--section-padding);
 }   
 
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 5rem ;
+}
+
 /* =====================================================
    LINKS
    ===================================================== */
@@ -119,8 +126,11 @@ nav a:hover {
    INTRO / HERO (DARK THEME)
    ===================================================== */
 
-.intro-text{
+.intro-text {
     padding: 2rem;
+    border: 3px solid white;
+    border-radius: 57px;
+    box-shadow: 0px 4px 15px white;
 }
 
 .intro h1 {
@@ -140,7 +150,140 @@ nav a:hover {
   max-width: 360px;          /* controls size */
   width: 80%;
   border-radius: 50%;        /* makes it round */
-  filter: grayscale(30%);
+  /* filter: grayscale(30%); */
   opacity: 0.95;
 }
 
+
+
+/* =====================================================
+   EXPERIENCE & AFFILIATIONS
+   ===================================================== */
+
+.experience {
+  background-color: var(--color-bg-secondary);
+}
+
+.section-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+  margin-bottom: 5rem ;
+}
+
+/* Viewport */
+.experience-viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Track */
+.experience-track {
+  display: flex;
+  flex-wrap: nowrap; /* critical */
+  animation: marquee 40s linear infinite;
+}
+
+/* Each logo column */
+.experience-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.experience-logo img {
+  max-height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Animation */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+
+
+
+/* =====================================================
+   DOMAINS OF FOCUS
+   ===================================================== */
+
+.domains h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.domains p {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  max-width: 90%;
+  line-height: 1.65;
+}
+
+
+
+/* =====================================================
+   SELECTED PROJECTS
+   ===================================================== */
+
+.projects {
+  background-color: var(--color-bg-secondary);
+}
+
+.projects h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.project-card {
+    /* background-color: rgba(255, 255, 255, 0.02); */
+    background-color: var(--color-bg);
+    border: 1px solid rgba(255, 255, 255);
+    padding: 1.75rem;
+    border-radius: 2rem;
+}
+
+.project-card h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.project-par p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.project-par strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.project-card a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-accent);
+}
+
+.project-card {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.project-card.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
